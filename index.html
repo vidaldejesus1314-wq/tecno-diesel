@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Inversiones Tecno Diesel · Precisión en cada gota | Laboratorio Diésel en Acarigua-Araure</title>
+  <meta name="description" content="Laboratorio diésel en Acarigua-Araure, Portuguesa. Prueba, reparación y calibración de inyectores Common Rail / HEUI, bombas de inyección y turbos en banco digital Bosch. Cotiza por WhatsApp." />
+  <meta name="theme-color" content="#0F172A" />
+  <link rel="icon" type="image/png" href="Fotos/logo-tecno-diesel.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            td: {
+              bg: '#F8FAFC',
+              steel: '#F1F5F9',
+              line: '#E2E8F0',
+              ink: '#111827',
+              graphite: '#4B5563',
+              red: '#DC2626',
+              redh: '#B91C1C',
+              orange: '#EA580C',
+              asphalt: '#0F172A'
+            }
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="is-loading font-sans bg-td-bg text-td-ink">
+
+  <!-- ================= SVG SPRITE (íconos de marca) ================= -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.06 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.41-.08-.13-.28-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41Z"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor"/></g></symbol>
+  </svg>
+
+  <!-- =====================================================================
+       PRELOADER · Calibrador de banco digital
+       ===================================================================== -->
+  <div id="preloader" aria-hidden="true">
+    <div class="pl-curtain pl-curtain--top"></div>
+    <div class="pl-curtain pl-curtain--bottom"></div>
+    <div class="pl-grid"></div>
+    <div class="pl-content">
+      <div class="pl-logo logo-plate">
+        <img src="Fotos/logo-tecno-diesel.png" alt="" class="w-full h-full object-contain scale-110" />
+      </div>
+
+      <!-- Engranaje sincronizado con inyector pulverizando -->
+      <svg class="pl-machine" viewBox="0 0 340 140" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="plSteel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#CBD5E1" />
+            <stop offset=".5" stop-color="#94A3B8" />
+            <stop offset="1" stop-color="#475569" />
+          </linearGradient>
+        </defs>
+        <!-- engranaje principal -->
+        <g class="pl-gear">
+          <circle cx="62" cy="74" r="44" stroke="#DC2626" stroke-width="12" stroke-dasharray="11.52 11.52" />
+          <circle cx="62" cy="74" r="35" fill="#1E293B" stroke="#334155" stroke-width="5" />
+          <circle cx="62" cy="74" r="9" stroke="#EA580C" stroke-width="3" />
+          <path d="M62 44v21M62 83v21M32 74h21M71 74h21" stroke="#475569" stroke-width="3" stroke-linecap="round" />
+        </g>
+        <!-- engranaje secundario -->
+        <g class="pl-gear pl-gear--small">
+          <circle cx="124" cy="24" r="17" stroke="#64748B" stroke-width="8" stroke-dasharray="6.67 6.67" />
+          <circle cx="124" cy="24" r="11" fill="#1E293B" stroke="#334155" stroke-width="3" />
+          <circle cx="124" cy="24" r="3" fill="#EA580C" />
+        </g>
+        <!-- línea de alimentación -->
+        <path d="M178 62V46q0-8 8-8h46" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+        <text x="190" y="30" fill="#64748B" font-family="Space Grotesk" font-size="8" letter-spacing="1.5">1.800 BAR</text>
+        <!-- inyector -->
+        <rect x="120" y="57" width="28" height="34" rx="5" fill="#334155" />
+        <rect x="126" y="52" width="4" height="6" rx="1" fill="#94A3B8" />
+        <rect x="136" y="52" width="4" height="6" rx="1" fill="#94A3B8" />
+        <rect x="148" y="62" width="72" height="24" rx="5" fill="url(#plSteel)" />
+        <rect x="198" y="62" width="6" height="24" fill="#DC2626" />
+        <rect x="220" y="64" width="22" height="20" rx="3" fill="#64748B" />
+        <path d="M242 68l22 4.5v3L242 80z" fill="#CBD5E1" />
+        <line class="pl-needle" x1="152" y1="74" x2="250" y2="74" stroke="#EA580C" stroke-width="2" stroke-linecap="round" opacity=".85" />
+        <!-- ondas de presión -->
+        <path class="pl-wave" d="M268 58q16 16 0 32" stroke="#DC2626" stroke-width="1.5" />
+        <path class="pl-wave" style="animation-delay:.4s" d="M268 54q22 20 0 40" stroke="#EA580C" stroke-width="1.2" />
+        <path class="pl-wave" style="animation-delay:.8s" d="M268 50q28 24 0 48" stroke="#DC2626" stroke-width="1" />
+        <!-- pulverización -->
+        <g>
+          <circle class="pl-drop" cx="266" cy="74" r="2.2" fill="#F97316" style="--dx:46px;--dy:-14px" />
+          <circle class="pl-drop" cx="266" cy="74" r="1.8" fill="#FDBA74" style="--dx:54px;--dy:-6px" />
+          <circle class="pl-drop" cx="266" cy="74" r="2.4" fill="#EA580C" style="--dx:58px;--dy:0px" />
+          <circle class="pl-drop" cx="266" cy="74" r="1.8" fill="#FDBA74" style="--dx:54px;--dy:6px" />
+          <circle class="pl-drop" cx="266" cy="74" r="2.2" fill="#F97316" style="--dx:46px;--dy:14px" />
+          <circle class="pl-drop" cx="266" cy="74" r="1.4" fill="#FED7AA" style="--dx:38px;--dy:-22px" />
+          <circle class="pl-drop" cx="266" cy="74" r="1.4" fill="#FED7AA" style="--dx:38px;--dy:22px" />
+          <circle class="pl-drop" cx="266" cy="74" r="1.6" fill="#DC2626" style="--dx:64px;--dy:3px" />
+        </g>
+      </svg>
+
+      <div class="pl-status"><span>CALIBRANDO BANCO DIGITAL...</span><b id="pl-pct" class="tabular">0%</b></div>
+      <div class="pl-bar"><div class="pl-bar-fill" id="pl-bar"></div></div>
+      <div class="pl-ticks"><span>0</span><span>±0.001 mm</span><span>100</span></div>
+      <p class="pl-sub" id="pl-sub">Purgando aire del sistema</p>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       NAVBAR
+       ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 px-3 sm:px-5 pt-3">
+    <div class="nav-shell max-w-[1440px] mx-auto flex items-center justify-between gap-3 rounded-2xl border px-2.5 py-2 lg:px-3">
+      <a href="#inicio" class="flex items-center gap-3 shrink-0" aria-label="Inversiones Tecno Diesel - Inicio">
+        <span class="logo-plate w-11 h-11 lg:w-12 lg:h-12 shadow-sm">
+          <img src="Fotos/logo-tecno-diesel.png" alt="Logo Inversiones Tecno Diesel" class="w-full h-full object-contain scale-[1.18]" />
+        </span>
+        <span class="hidden sm:block leading-tight">
+          <span class="block font-display font-bold text-[15px] tracking-tight">Tecno Diesel</span>
+          <span class="block text-[11px] opacity-70">Precisión en cada gota</span>
+        </span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8 text-[14px] font-medium" aria-label="Principal">
+        <a href="#inicio" class="nav-link" data-nav="inicio">Inicio</a>
+        <a href="#visor" class="nav-link" data-nav="visor">Visor 360°</a>
+        <a href="#servicios" class="nav-link" data-nav="servicios">Servicios</a>
+        <a href="#laboratorio" class="nav-link" data-nav="laboratorio">Laboratorio</a>
+        <a href="#contacto" class="nav-link" data-nav="contacto">Contacto</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" data-open-drawer class="nav-ghost rounded-xl h-10 pl-3 pr-2 flex items-center gap-2 text-[13px] font-semibold" aria-label="Abrir presupuesto">
+          <i data-lucide="clipboard-list"></i>
+          <span class="hidden sm:inline">Presupuesto</span>
+          <span class="count-badge min-w-[22px] h-[22px] px-1.5 rounded-full bg-td-red text-white text-[11px] font-bold grid place-items-center tabular" data-cart-count>0</span>
+        </button>
+        <a href="#" data-wa="diagnostico" target="_blank" rel="noopener" class="hidden md:flex bg-td-red hover:bg-td-redh text-white rounded-xl h-10 px-4 items-center gap-2 text-[13px] font-semibold transition-colors">
+          <i data-lucide="calendar-check"></i> Agendar Diagnóstico
+        </a>
+        <button type="button" id="menu-btn" class="lg:hidden nav-ghost w-10 h-10 rounded-xl grid place-items-center" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="lg:hidden max-w-[1440px] mx-auto mt-2 rounded-2xl bg-white text-td-ink border border-td-line shadow-xl p-2">
+      <nav class="grid text-[15px] font-medium" aria-label="Menú móvil">
+        <a href="#inicio" class="px-4 py-3 rounded-xl hover:bg-td-steel flex items-center justify-between">Inicio <i data-lucide="arrow-right" class="text-td-graphite"></i></a>
+        <a href="#visor" class="px-4 py-3 rounded-xl hover:bg-td-steel flex items-center justify-between">Visor 360° <i data-lucide="arrow-right" class="text-td-graphite"></i></a>
+        <a href="#servicios" class="px-4 py-3 rounded-xl hover:bg-td-steel flex items-center justify-between">Servicios <i data-lucide="arrow-right" class="text-td-graphite"></i></a>
+        <a href="#laboratorio" class="px-4 py-3 rounded-xl hover:bg-td-steel flex items-center justify-between">Laboratorio <i data-lucide="arrow-right" class="text-td-graphite"></i></a>
+        <a href="#contacto" class="px-4 py-3 rounded-xl hover:bg-td-steel flex items-center justify-between">Contacto <i data-lucide="arrow-right" class="text-td-graphite"></i></a>
+      </nav>
+      <a href="#" data-wa="diagnostico" target="_blank" rel="noopener" class="mt-2 flex md:hidden bg-td-red text-white rounded-xl h-12 items-center justify-center gap-2 text-sm font-semibold">
+        <i data-lucide="calendar-check"></i> Agendar Diagnóstico
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         HERO
+         ===================================================================== -->
+    <section id="inicio" class="relative min-h-[90vh] flex items-end overflow-hidden bg-td-asphalt text-white">
+      <div id="hero-media" class="hero-media absolute inset-x-0 -top-[4%] h-[118%]">
+        <img src="Fotos/hero-diesel-lab.jpg" alt="Banco digital de calibración de inyectores diésel en el laboratorio de Inversiones Tecno Diesel" class="w-full h-full object-cover object-[68%_center]" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-td-asphalt via-td-asphalt/80 to-td-asphalt/10"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-td-asphalt via-td-asphalt/10 to-td-asphalt/70"></div>
+      <div class="absolute inset-0 hero-grid"></div>
+
+      <!-- decoración técnica -->
+      <div class="deco hidden md:block right-[6%] top-[16%] w-40 lg:w-56 opacity-40" data-parallax="-0.12">
+        <div class="deco-float deco-float--slow">
+          <svg viewBox="0 0 200 200" fill="none" class="w-full h-auto">
+            <g class="deco-spin">
+              <circle cx="100" cy="100" r="78" stroke="#fff" stroke-opacity=".5" stroke-width="10" stroke-dasharray="10.2 10.2" />
+              <circle cx="100" cy="100" r="64" stroke="#fff" stroke-opacity=".35" stroke-width="1" />
+              <circle cx="100" cy="100" r="22" stroke="#DC2626" stroke-width="2" />
+              <path d="M100 40v38M100 122v38M40 100h38M122 100h38" stroke="#fff" stroke-opacity=".3" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="deco hidden lg:block right-[22%] top-[48%] w-28 opacity-60" data-parallax="0.08">
+        <div class="deco-float">
+          <svg viewBox="0 0 120 120" fill="none" class="w-full h-auto">
+            <circle cx="60" cy="60" r="40" stroke="#fff" stroke-opacity=".4" stroke-dasharray="2 4" />
+            <path d="M60 8v24M60 88v24M8 60h24M88 60h24" stroke="#EA580C" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="3" fill="#EA580C" />
+            <text x="66" y="54" fill="#fff" fill-opacity=".7" font-family="Space Grotesk" font-size="8" letter-spacing="1">±0.001 mm</text>
+          </svg>
+        </div>
+      </div>
+      <div class="deco hidden lg:block right-[5%] bottom-[10%] w-36 xl:w-44" data-parallax="-0.06">
+        <svg viewBox="0 0 200 200" class="w-full h-auto seal-spin" aria-hidden="true">
+          <defs><path id="sealPathHero" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+          <circle cx="100" cy="100" r="96" fill="rgba(15,23,42,.55)" stroke="rgba(255,255,255,.18)" />
+          <circle cx="100" cy="100" r="58" fill="none" stroke="rgba(255,255,255,.18)" />
+          <text fill="#fff" font-family="Space Grotesk" font-size="12.5" font-weight="600" letter-spacing="2">
+            <textPath href="#sealPathHero" textLength="474" lengthAdjust="spacing">LABORATORIO DIÉSEL • PRECISIÓN EN CADA GOTA • ACARIGUA •</textPath>
+          </text>
+          <path d="M100 74c9 12 15 21 15 29a15 15 0 0 1-30 0c0-8 6-17 15-29Z" fill="#DC2626" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto w-full px-5 lg:px-8 pt-32 pb-12 lg:pb-16">
+        <div class="max-w-3xl">
+          <div data-hero-reveal style="--delay:.05s" class="inline-flex items-center gap-2.5 glass-dark rounded-full pl-3 pr-4 py-1.5 text-[12px] font-medium text-white/85">
+            <span class="live-dot"></span> Laboratorio diésel · Acarigua-Araure, Portuguesa
+          </div>
+          <h1 data-hero-reveal style="--delay:.15s" class="font-display font-bold tracking-tight text-[2.55rem] leading-[1.02] sm:text-6xl lg:text-7xl xl:text-[5.2rem] mt-6">
+            Precisión en cada gota <span class="text-white/55">para el motor de</span> <span class="text-td-red">tu trabajo</span>.
+          </h1>
+          <p data-hero-reveal style="--delay:.28s" class="mt-6 text-base sm:text-lg text-white/75 max-w-xl leading-relaxed">
+            Reparamos, probamos y calibramos <strong class="text-white font-semibold">inyectores y bombas diésel</strong> en banco digital. Tractores, camiones de carga y vehículos diésel de Acarigua-Araure vuelven a trabajar con la fuerza y el consumo de fábrica.
+          </p>
+          <div data-hero-reveal style="--delay:.4s" class="mt-8 flex flex-col sm:flex-row gap-3">
+            <a href="#visor" class="group inline-flex items-center justify-center gap-2.5 bg-td-red hover:bg-td-redh text-white h-14 px-7 rounded-2xl font-semibold transition-colors shadow-[0_18px_40px_-16px_rgba(220,38,38,.8)]">
+              <i data-lucide="rotate-3d"></i> Explorar Motor 360°
+              <i data-lucide="arrow-down" class="transition-transform group-hover:translate-y-0.5"></i>
+            </a>
+            <a href="#" data-wa="general" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 glass-dark hover:bg-white/15 text-white h-14 px-7 rounded-2xl font-semibold transition-colors">
+              <svg class="w-5 h-5"><use href="#i-wa" /></svg> Cotizar por WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Telemetría -->
+        <div class="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-4xl">
+          <div data-hero-reveal style="--delay:.55s" class="glass-dark rounded-2xl p-4 lg:p-5">
+            <div class="flex justify-between font-display text-[10px] tracking-[.22em] text-white/50"><span>TOLERANCIA</span><span>T-01</span></div>
+            <p class="font-display text-3xl lg:text-4xl font-semibold mt-2 tabular">±0.001<span class="text-base text-white/55 font-medium"> mm</span></p>
+            <p class="text-[13px] text-white/60 mt-1">Calibración digital por cilindro</p>
+            <div class="mt-3 h-1 rounded-full bg-white/10 overflow-hidden"><div class="h-full w-[92%] bg-gradient-to-r from-td-red to-td-orange"></div></div>
+          </div>
+          <div data-hero-reveal style="--delay:.68s" class="glass-dark rounded-2xl p-4 lg:p-5">
+            <div class="flex justify-between font-display text-[10px] tracking-[.22em] text-white/50"><span>SISTEMAS</span><span>T-02</span></div>
+            <p class="font-display text-2xl lg:text-[1.9rem] font-semibold mt-2 leading-tight">Common Rail <span class="text-td-orange">/</span> HEUI</p>
+            <p class="text-[13px] text-white/60 mt-1">Inyectores, bombas lineales y rotativas</p>
+            <div class="mt-3 flex gap-1">
+              <span class="h-1 flex-1 rounded-full bg-td-red"></span><span class="h-1 flex-1 rounded-full bg-td-red"></span><span class="h-1 flex-1 rounded-full bg-td-orange"></span><span class="h-1 flex-1 rounded-full bg-white/15"></span>
+            </div>
+          </div>
+          <div data-hero-reveal style="--delay:.8s" class="glass-dark rounded-2xl p-4 lg:p-5">
+            <div class="flex justify-between font-display text-[10px] tracking-[.22em] text-white/50"><span>TECNOLOGÍA</span><span class="inline-flex items-center gap-1.5"><span class="live-dot"></span>LIVE</span></div>
+            <p class="font-display text-3xl lg:text-4xl font-semibold mt-2">Banco Bosch</p>
+            <p class="text-[13px] text-white/60 mt-1">Prueba de caudal y estanqueidad</p>
+            <svg viewBox="0 0 200 20" class="mt-2 w-full h-4 overflow-hidden" preserveAspectRatio="none" aria-hidden="true">
+              <g class="wave-move"><path d="M0 10 Q10 0 20 10 T40 10 T60 10 T80 10 T100 10 T120 10 T140 10 T160 10 T180 10 T200 10 T220 10 T240 10 T260 10 T280 10 T300 10 T320 10" fill="none" stroke="#EA580C" stroke-width="1.5" /></g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <a href="#visor" class="scroll-cue hidden lg:flex absolute left-1/2 -translate-x-1/2 bottom-6 z-10 flex-col items-center gap-2 text-[10px] tracking-[.3em] font-display text-white/50">
+        SCROLL
+        <span class="block w-px h-8 bg-gradient-to-b from-white/70 to-transparent"></span>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         MARQUEE · Marcas atendidas
+         ===================================================================== -->
+    <div class="relative bg-td-red text-white py-4 lg:py-5 overflow-hidden" aria-label="Marcas atendidas">
+      <div class="marquee">
+        <div class="marquee-track font-display font-semibold text-lg lg:text-2xl tracking-[.08em] whitespace-nowrap" id="marquee-track"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         VISOR 360° INTERACTIVO
+         ===================================================================== -->
+    <section id="visor" class="relative bg-td-steel">
+      <!-- decoración -->
+      <div class="deco hidden md:block -left-16 top-24 w-64 opacity-60" data-parallax="0.15">
+        <div class="deco-float deco-float--slow">
+          <svg viewBox="0 0 200 200" fill="none" class="w-full h-auto">
+            <g class="deco-spin--rev">
+              <circle cx="100" cy="100" r="80" stroke="#CBD5E1" stroke-width="10" stroke-dasharray="10.47 10.47" />
+              <circle cx="100" cy="100" r="66" stroke="#CBD5E1" />
+              <circle cx="100" cy="100" r="18" stroke="#DC2626" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+      </div>
+      <div class="deco hidden lg:block right-10 top-28 w-48" data-parallax="-0.1">
+        <svg viewBox="0 0 240 60" fill="none" class="w-full h-auto">
+          <path d="M0 30 Q15 5 30 30 T60 30 T90 30 T120 30 T150 30 T180 30 T210 30 T240 30" stroke="#EA580C" stroke-width="1.5" />
+          <path d="M0 30 Q15 45 30 30 T60 30 T90 30 T120 30 T150 30 T180 30 T210 30 T240 30" stroke="#94A3B8" stroke-dasharray="3 4" />
+          <text x="0" y="58" fill="#64748B" font-family="Space Grotesk" font-size="9" letter-spacing="2">ONDA DE PRESIÓN · RIEL</text>
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-5 lg:px-8 pt-20 lg:pt-28 pb-8 lg:pb-4 grid lg:grid-cols-12 gap-6 lg:gap-10 items-end">
+        <div class="lg:col-span-7" data-reveal>
+          <span class="eyebrow">Visor 360° · Rayos X del sistema diésel</span>
+          <h2 class="font-display font-bold tracking-tight text-[2.2rem] leading-[1.05] sm:text-5xl lg:text-6xl mt-4">
+            Descubre dónde va <span class="text-td-red">cada pieza</span> y cuánto cuesta dejarla como nueva.
+          </h2>
+        </div>
+        <div class="lg:col-span-5" data-reveal style="--delay:.12s">
+          <p class="text-td-graphite text-base lg:text-lg leading-relaxed">
+            Viaja del exterior del tractor hasta el despiece de la bomba y los inyectores. Toca los <b class="text-td-red">puntos rojos</b> para ver qué hace cada pieza, dónde va y sus precios de mantenimiento y reconstrucción.
+          </p>
+          <ul class="mt-5 flex flex-wrap gap-2 text-[12px] font-semibold text-td-ink">
+            <li class="inline-flex items-center gap-1.5 bg-white border border-td-line rounded-full px-3 py-1.5"><i data-lucide="mouse" class="text-td-red"></i><span class="hidden lg:inline">Scroll = profundizar</span><span class="lg:hidden">Desliza = cambiar vista</span></li>
+            <li class="inline-flex items-center gap-1.5 bg-white border border-td-line rounded-full px-3 py-1.5"><i data-lucide="move-horizontal" class="text-td-red"></i>Arrastra para girar</li>
+            <li class="inline-flex items-center gap-1.5 bg-white border border-td-line rounded-full px-3 py-1.5"><span class="w-2.5 h-2.5 rounded-full bg-td-red ring-2 ring-white shadow"></span>Punto = ficha y precio</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="visor-scroll" class="relative lg:h-[460vh]">
+        <div class="lg:sticky lg:top-0 lg:h-screen lg:pt-[86px] pb-10 lg:pb-5">
+          <div class="max-w-[1440px] mx-auto w-full h-full px-4 lg:px-8 flex flex-col gap-3 lg:gap-4">
+
+            <!-- Cabecera de nivel + contador en vivo -->
+            <div class="flex items-end justify-between gap-4 pt-2">
+              <div class="min-w-0 panel-swap" id="lv-head">
+                <p class="font-display text-[11px] tracking-[.22em] text-td-graphite uppercase flex items-center gap-2">
+                  <span class="text-td-red font-bold">Nivel <span id="lv-num">01</span></span> / 04
+                  <span class="w-6 h-px bg-td-line"></span>
+                  <span id="lv-tag">Tractor</span>
+                </p>
+                <h3 id="lv-title" class="font-display font-bold tracking-tight text-[1.45rem] sm:text-3xl lg:text-[2.1rem] leading-tight truncate">Exterior Maquinaria Agrícola</h3>
+                <p id="lv-sub" class="text-[13px] text-td-graphite truncate">Tractor diésel · vista frontal 3/4</p>
+              </div>
+              <button type="button" data-open-drawer class="text-right shrink-0 group" aria-label="Ver presupuesto en vivo">
+                <span class="block font-display text-[10px] tracking-[.22em] text-td-graphite uppercase">Presupuesto en vivo</span>
+                <span class="block font-display font-bold text-2xl sm:text-3xl lg:text-[2rem] tabular" data-cart-total>$0</span>
+                <span class="inline-flex items-center gap-1 text-[12px] font-semibold text-td-graphite group-hover:text-td-red transition-colors">Ver orden (<span data-cart-count>0</span>) <i data-lucide="chevron-right"></i></span>
+              </button>
+            </div>
+
+            <!-- Pestañas de profundidad (móvil / tablet) -->
+            <div class="lg:hidden grid grid-cols-4 gap-1.5" id="depth-tabs" role="tablist" aria-label="Niveles de profundidad"></div>
+
+            <!-- Fila principal -->
+            <div class="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1fr)_300px] gap-4 lg:gap-6">
+
+              <!-- Riel de profundidad (escritorio) -->
+              <nav class="hidden lg:flex flex-col justify-center" aria-label="Indicador de profundidad">
+                <p class="font-display text-[10px] tracking-[.24em] text-td-graphite uppercase mb-5">Profundidad</p>
+                <div class="relative">
+                  <div class="absolute left-[7px] top-3 bottom-3 w-[2px] bg-td-line rounded-full overflow-hidden">
+                    <div id="rail-fill" class="w-full h-full bg-td-red origin-top" style="transform:scaleY(0)"></div>
+                  </div>
+                  <ol id="depth-rail" class="space-y-5"></ol>
+                </div>
+                <p class="mt-7 text-[12px] text-td-graphite flex items-center gap-2"><i data-lucide="arrow-down-to-line" class="text-td-red"></i> Sigue bajando para entrar al motor</p>
+              </nav>
+
+              <!-- Escenario -->
+              <div class="stage-wrap relative lg:min-h-0 flex items-center justify-center">
+                <div id="stage-frame" class="stage-frame">
+                  <div class="turntable"></div>
+                  <div class="stage-drag" id="stage-drag"><!-- capas generadas por app.js --></div>
+                  <div class="tech-grid"></div>
+                  <div class="scan-grid"></div>
+                  <div class="scan-beam"></div>
+                  <span class="bracket bracket--tl"></span><span class="bracket bracket--tr"></span>
+                  <span class="bracket bracket--bl"></span><span class="bracket bracket--br"></span>
+                  <div class="readout top-4 left-11 hidden sm:block">SCAN · CAPA <span id="ro-layer">01</span> · <span id="ro-zoom">ZOOM x1.0</span></div>
+                  <div class="readout top-4 right-11 hidden sm:block">TOL ±0.001 MM</div>
+                  <div class="ruler hidden sm:block"></div>
+
+                  <!-- Controles de giro (estilo configurador) -->
+                  <div class="absolute bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1 bg-white/90 backdrop-blur border border-td-line rounded-full p-1 shadow-lg">
+                    <button type="button" id="rot-prev" class="w-9 h-9 rounded-full grid place-items-center hover:bg-td-steel transition-colors" aria-label="Vista anterior"><i data-lucide="chevron-left"></i></button>
+                    <span class="px-2 font-display text-[11px] font-semibold tracking-[.14em] flex items-center gap-1.5 tabular"><i data-lucide="rotate-3d" class="text-td-red"></i>360° · <span id="rot-count">01/04</span></span>
+                    <button type="button" id="rot-next" class="w-9 h-9 rounded-full grid place-items-center bg-td-ink text-white hover:bg-td-red transition-colors" aria-label="Vista siguiente"><i data-lucide="chevron-right"></i></button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Panel lateral -->
+              <aside class="lg:min-h-0 lg:overflow-y-auto no-scrollbar flex flex-col gap-3" aria-label="Información del nivel">
+                <div class="rounded-[22px] bg-td-asphalt text-white p-5 relative overflow-hidden panel-swap" id="panel-info">
+                  <svg viewBox="0 0 100 100" class="absolute -right-6 -top-6 w-28 opacity-15" fill="none" aria-hidden="true"><g class="deco-spin"><circle cx="50" cy="50" r="38" stroke="#fff" stroke-width="7" stroke-dasharray="6 6" /></g></svg>
+                  <div class="flex items-center gap-2 font-display text-[10px] tracking-[.22em] text-white/60 uppercase"><i data-lucide="scan-line" class="text-td-orange"></i> Capa <span id="pi-num">01</span></div>
+                  <h4 id="pi-title" class="font-display font-semibold text-lg mt-2 leading-snug">Exterior Maquinaria Agrícola</h4>
+                  <p id="pi-desc" class="text-[13px] text-white/70 mt-2 leading-relaxed"></p>
+                </div>
+                <div class="rounded-[22px] bg-white/80 border border-td-line p-3">
+                  <p class="font-display text-[10px] tracking-[.22em] text-td-graphite uppercase px-2 pt-1 pb-2">Piezas en esta vista</p>
+                  <ul id="panel-parts" class="grid gap-1.5 panel-swap"></ul>
+                </div>
+                <div id="panel-specs" class="grid grid-cols-2 gap-3 panel-swap"></div>
+              </aside>
+            </div>
+
+            <!-- Selector de flota -->
+            <div class="grid grid-cols-1 lg:grid-cols-[190px_minmax(0,1fr)_300px] gap-3 lg:gap-6 items-center">
+              <div class="hidden lg:block">
+                <p class="font-display text-[10px] tracking-[.22em] text-td-graphite uppercase">Tipo de flota</p>
+                <p class="text-[12px] text-td-graphite mt-1">Las tarifas se recalculan según el motor.</p>
+              </div>
+              <div id="fleet-select" class="grid grid-cols-3 gap-2" role="group" aria-label="Selector de flota"></div>
+              <div class="hidden lg:flex items-center gap-3 rounded-2xl border border-td-line bg-white/70 px-4 py-3">
+                <i data-lucide="cpu" class="text-td-red"></i>
+                <p class="text-[12px] leading-snug text-td-graphite">Motor de <b class="text-td-ink" id="cyl-readout">4 cilindros</b> · <span id="fleet-readout">Tractor Agrícola</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SERVICIOS
+         ===================================================================== -->
+    <section id="servicios" class="relative bg-td-bg py-20 lg:py-28 overflow-hidden">
+      <div class="deco hidden lg:block -right-10 top-16 w-72 opacity-70" data-parallax="-0.12">
+        <div class="deco-float deco-float--slow">
+          <svg viewBox="0 0 200 200" fill="none" class="w-full h-auto">
+            <g class="deco-spin">
+              <circle cx="100" cy="100" r="80" stroke="#E2E8F0" stroke-width="12" stroke-dasharray="10.47 10.47" />
+              <circle cx="100" cy="100" r="64" stroke="#E2E8F0" stroke-width="1.5" />
+            </g>
+            <circle cx="100" cy="100" r="6" fill="#DC2626" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-6 items-end mb-10 lg:mb-14">
+          <div class="lg:col-span-7" data-reveal>
+            <span class="eyebrow">Servicios especializados</span>
+            <h2 class="font-display font-bold tracking-tight text-[2.2rem] leading-[1.05] sm:text-5xl lg:text-6xl mt-4">Un laboratorio. <span class="text-td-graphite/60">Cuatro</span> especialidades.</h2>
+          </div>
+          <div class="lg:col-span-5 lg:pl-8" data-reveal style="--delay:.1s">
+            <p class="text-td-graphite text-base lg:text-lg leading-relaxed">Toca cada tarjeta para ver el proceso paso a paso: ultrasonido, prueba de estanqueidad, caudal en probetas y codificación. Sin misterios, con resultados medidos.</p>
+          </div>
+        </div>
+        <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         LABORATORIO EN VIVO & EXPERIENCIA
+         ===================================================================== -->
+    <section id="laboratorio" class="relative bg-td-steel py-20 lg:py-28 overflow-hidden">
+      <div class="deco hidden md:block left-[3%] bottom-[18%] w-24 opacity-70" data-parallax="0.1">
+        <div class="deco-float">
+          <svg viewBox="0 0 120 120" fill="none" class="w-full h-auto">
+            <circle cx="60" cy="60" r="44" stroke="#94A3B8" stroke-dasharray="2 4" />
+            <circle cx="60" cy="60" r="28" stroke="#CBD5E1" />
+            <path d="M60 4v26M60 90v26M4 60h26M90 60h26" stroke="#DC2626" stroke-width="1.5" />
+            <circle cx="60" cy="60" r="3" fill="#DC2626" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Media -->
+          <div class="lg:col-span-7 relative" data-reveal="left">
+            <div class="relative rounded-[28px] overflow-hidden aspect-[4/3] lg:aspect-[16/11] bg-td-asphalt">
+              <img src="Fotos/about-calibration.jpg" alt="Especialista de Tecno Diesel calibrando una bomba de inyección en banco de pruebas" class="w-full h-full object-cover" loading="lazy" decoding="async" />
+              <div class="absolute inset-0 bg-gradient-to-t from-td-asphalt/50 via-transparent to-transparent"></div>
+              <div class="absolute left-4 top-4 glass rounded-full px-3 py-1.5 text-[11px] font-semibold flex items-center gap-2"><i data-lucide="badge-check" class="text-td-red"></i> Especialista certificado en banco</div>
+            </div>
+            <!-- Monitor en vivo -->
+            <div class="relative sm:absolute sm:-bottom-10 sm:-right-4 lg:-right-8 w-[92%] sm:w-[56%] ml-auto -mt-16 sm:mt-0 rounded-[22px] bg-td-asphalt p-2 shadow-[0_40px_70px_-30px_rgba(15,23,42,.8)] border border-white/10">
+              <div class="relative rounded-2xl overflow-hidden aspect-video bg-black">
+                <video class="w-full h-full object-cover" src="Fotos/lab_live.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Video en vivo del banco digital de pruebas"></video>
+                <div class="monitor-scan"></div>
+                <div class="absolute left-2.5 top-2.5 flex items-center gap-2 bg-td-asphalt/80 backdrop-blur rounded-full px-2.5 py-1 text-[10px] font-display font-semibold tracking-[.16em] text-white">
+                  <span class="live-dot"></span> BANCO DIGITAL EN VIVO
+                </div>
+                <div class="absolute right-2.5 bottom-2.5 left-2.5 flex justify-between font-display text-[9px] sm:text-[10px] tracking-[.14em] text-white/80">
+                  <span>CAUDAL <b class="text-td-orange tabular" id="live-flow">42.6</b> mm³</span>
+                  <span>PRESIÓN <b class="text-white tabular" id="live-bar">1.600</b> bar</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Texto -->
+          <div class="lg:col-span-5 pt-6 sm:pt-12 lg:pt-0" data-reveal="right">
+            <span class="eyebrow">Laboratorio en vivo · Nosotros</span>
+            <h2 class="font-display font-bold tracking-tight text-[2.1rem] leading-[1.05] sm:text-5xl mt-4">La fuerza del llano, <span class="text-td-red">calibrada al milímetro</span>.</h2>
+            <p class="text-td-graphite mt-5 leading-relaxed">Desde Acarigua-Araure, en el corazón agrícola de Portuguesa, atendemos a productores, transportistas y talleres que no pueden darse el lujo de tener una máquina parada. Cada inyector y cada bomba pasan por nuestro banco digital antes de volver a tu motor.</p>
+            <p class="text-td-graphite mt-4 leading-relaxed">Trabajamos con tecnología de prueba <b class="text-td-ink">Bosch</b> y procedimientos de fábrica: medimos, comparamos con los valores del fabricante y te entregamos el resultado por escrito.</p>
+            <ul class="mt-6 grid sm:grid-cols-2 gap-2.5 text-[14px] font-medium">
+              <li class="flex items-center gap-2.5 bg-white border border-td-line rounded-xl px-3 py-2.5"><i data-lucide="gauge" class="text-td-red"></i>Banco digital de caudal</li>
+              <li class="flex items-center gap-2.5 bg-white border border-td-line rounded-xl px-3 py-2.5"><i data-lucide="waves" class="text-td-red"></i>Limpieza ultrasónica</li>
+              <li class="flex items-center gap-2.5 bg-white border border-td-line rounded-xl px-3 py-2.5"><i data-lucide="flask-conical" class="text-td-red"></i>Medición en probetas</li>
+              <li class="flex items-center gap-2.5 bg-white border border-td-line rounded-xl px-3 py-2.5"><i data-lucide="file-check-2" class="text-td-red"></i>Reporte de resultados</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Métricas -->
+        <div class="mt-20 lg:mt-24 rounded-[28px] bg-td-asphalt text-white grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-white/10 overflow-hidden relative" data-reveal>
+          <div class="absolute inset-0 hero-grid opacity-60 pointer-events-none"></div>
+          <div class="relative p-7 lg:p-10">
+            <p class="font-display text-[10px] tracking-[.24em] text-white/50">M-01 · TRAYECTORIA</p>
+            <p class="font-display font-bold text-6xl lg:text-7xl mt-3 tabular"><span data-count="15" data-prefix="+">+0</span></p>
+            <p class="text-white/70 mt-2">Años de experiencia en sistemas de inyección diésel.</p>
+          </div>
+          <div class="relative p-7 lg:p-10">
+            <p class="font-display text-[10px] tracking-[.24em] text-white/50">M-02 · PRECISIÓN</p>
+            <p class="font-display font-bold text-6xl lg:text-7xl mt-3 tabular"><span data-count="100" data-suffix="%">0%</span></p>
+            <p class="text-white/70 mt-2">Calibración digital: nada se ajusta “a ojo”.</p>
+          </div>
+          <div class="relative p-7 lg:p-10">
+            <p class="font-display text-[10px] tracking-[.24em] text-white/50">M-03 · COBERTURA</p>
+            <p class="font-display font-bold text-6xl lg:text-7xl mt-3 tabular"><span data-count="3">0</span><span class="text-td-red text-3xl align-top ml-1">flotas</span></p>
+            <p class="text-white/70 mt-2">Maquinaria agrícola, carga pesada y vehículos diésel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CTA
+         ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-td-red via-td-red to-td-orange text-white">
+      <div class="deco right-[-60px] top-[-12%] w-[340px] lg:w-[460px] opacity-25" data-parallax="-0.1">
+        <svg viewBox="0 0 200 200" fill="none" class="w-full h-auto">
+          <g class="deco-spin">
+            <circle cx="100" cy="100" r="80" stroke="#fff" stroke-width="16" stroke-dasharray="10.47 10.47" />
+            <circle cx="100" cy="100" r="60" stroke="#fff" stroke-width="2" />
+            <circle cx="100" cy="100" r="22" stroke="#fff" stroke-width="2" />
+          </g>
+        </svg>
+      </div>
+      <div class="relative z-10 max-w-[1440px] mx-auto px-5 lg:px-8 py-16 lg:py-24 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-8" data-reveal>
+          <p class="font-display text-[11px] tracking-[.24em] text-white/80 uppercase">¿Humo negro, arranque difícil o poca fuerza?</p>
+          <h2 class="font-display font-bold tracking-tight text-[2.2rem] leading-[1.03] sm:text-5xl lg:text-6xl mt-4">Trae tu pieza.<br />Te la devolvemos calibrada.</h2>
+          <p class="mt-5 text-white/85 max-w-xl">Arma tu presupuesto en el visor 360° o escríbenos directo. Respondemos por WhatsApp en horario de taller.</p>
+        </div>
+        <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3" data-reveal style="--delay:.12s">
+          <button type="button" data-open-drawer class="inline-flex items-center justify-center gap-2.5 bg-td-asphalt hover:bg-black text-white h-14 px-7 rounded-2xl font-semibold transition-colors"><i data-lucide="clipboard-list"></i> Ver mi presupuesto</button>
+          <a href="#" data-wa="general" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2.5 bg-white text-td-ink hover:bg-td-steel h-14 px-7 rounded-2xl font-semibold transition-colors"><svg class="w-5 h-5 text-td-red"><use href="#i-wa" /></svg> Escribir por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACTO + FOOTER
+         ===================================================================== -->
+    <section id="contacto" class="relative bg-td-asphalt text-white pt-20 lg:pt-28 overflow-hidden">
+      <div class="absolute inset-0 hero-grid opacity-50 pointer-events-none"></div>
+      <div class="deco hidden lg:block left-[46%] top-16 w-32 opacity-80" data-parallax="0.12">
+        <svg viewBox="0 0 200 200" class="w-full h-auto seal-spin" aria-hidden="true">
+          <defs><path id="sealPathFoot" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
+          <circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.15)" />
+          <text fill="#94A3B8" font-family="Space Grotesk" font-size="12.5" font-weight="600" letter-spacing="2">
+            <textPath href="#sealPathFoot" textLength="474" lengthAdjust="spacing">LABORATORIO DIÉSEL • PRECISIÓN EN CADA GOTA • ACARIGUA •</textPath>
+          </text>
+          <path d="M100 74c9 12 15 21 15 29a15 15 0 0 1-30 0c0-8 6-17 15-29Z" fill="#DC2626" />
+        </svg>
+      </div>
+
+      <div class="relative z-10 max-w-[1440px] mx-auto px-5 lg:px-8">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-14">
+          <div class="lg:col-span-5" data-reveal>
+            <span class="eyebrow">Contacto y ubicación</span>
+            <h2 class="font-display font-bold tracking-tight text-[2.2rem] leading-[1.05] sm:text-5xl mt-4">Te esperamos en <span class="text-td-red">Acarigua-Araure</span>.</h2>
+
+            <div class="mt-7 inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/5 pl-3 pr-4 py-2 text-[13px]" id="hours-badge">
+              <span class="live-dot live-dot--off" id="hours-dot"></span>
+              <span id="hours-text" class="font-medium">Consultando horario…</span>
+            </div>
+
+            <div class="mt-8 grid gap-3">
+              <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4 flex items-center gap-4" id="phone-list"></div>
+              <a href="https://instagram.com/inversionestecnodiesel" target="_blank" rel="noopener" class="rounded-2xl border border-white/10 bg-white/[.04] hover:bg-white/[.08] transition-colors p-4 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center shrink-0"><svg class="w-5 h-5"><use href="#i-ig" /></svg></span>
+                <span><span class="block text-[12px] text-white/50">Instagram</span><span class="font-display font-semibold">@inversionestecnodiesel</span></span>
+                <i data-lucide="arrow-up-right" class="ml-auto text-white/50"></i>
+              </a>
+              <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4 flex items-center gap-4">
+                <span class="w-11 h-11 rounded-xl bg-white/10 grid place-items-center shrink-0"><i data-lucide="map-pin"></i></span>
+                <span><span class="block text-[12px] text-white/50">Ubicación</span><span class="font-display font-semibold">Acarigua-Araure, Portuguesa, Venezuela</span></span>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/[.04] p-4">
+                <div class="flex items-center gap-3 mb-3"><i data-lucide="clock" class="text-td-orange"></i><span class="text-[12px] text-white/50 uppercase tracking-[.18em] font-display">Horario de atención</span></div>
+                <dl id="hours-list" class="grid gap-1.5 text-[14px]"></dl>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7" data-reveal style="--delay:.12s">
+            <div class="relative h-[360px] sm:h-[440px] lg:h-full lg:min-h-[560px] rounded-[28px] overflow-hidden border border-white/10 bg-[#111827]">
+              <iframe title="Mapa de ubicación de Inversiones Tecno Diesel en Acarigua-Araure, Portuguesa"
+                src="https://www.google.com/maps?q=Acarigua-Araure,+Portuguesa,+Venezuela&z=13&output=embed"
+                class="absolute inset-0 w-full h-full" style="border:0;filter:grayscale(1) invert(.9) contrast(.9) brightness(.95);"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+              <div class="absolute left-4 bottom-4 right-4 sm:right-auto glass-dark rounded-2xl p-4 flex items-center gap-3 pointer-events-none">
+                <span class="logo-plate w-12 h-12 shrink-0"><img src="Fotos/logo-tecno-diesel.png" alt="" class="w-full h-full object-contain scale-[1.18]" loading="lazy" /></span>
+                <div><p class="font-display font-semibold leading-tight">Inversiones Tecno Diesel</p><p class="text-[12px] text-white/60">Laboratorio diésel · Portuguesa</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-20 lg:mt-24 border-t border-white/10 py-10 grid gap-8 md:grid-cols-12 items-start">
+          <div class="md:col-span-5 flex items-center gap-4">
+            <span class="logo-plate w-16 h-16 shrink-0"><img src="Fotos/logo-tecno-diesel.png" alt="Inversiones Tecno Diesel" class="w-full h-full object-contain scale-[1.18]" loading="lazy" /></span>
+            <div>
+              <p class="font-display font-bold text-lg">Inversiones Tecno Diesel</p>
+              <p class="text-white/55 text-[14px]">Precisión en cada gota · Inyectores, bombas y turbos diésel.</p>
+            </div>
+          </div>
+          <nav class="md:col-span-4 grid grid-cols-2 gap-2 text-[14px] text-white/70" aria-label="Pie de página">
+            <a href="#inicio" class="hover:text-white">Inicio</a>
+            <a href="#visor" class="hover:text-white">Visor 360°</a>
+            <a href="#servicios" class="hover:text-white">Servicios</a>
+            <a href="#laboratorio" class="hover:text-white">Laboratorio</a>
+            <a href="#contacto" class="hover:text-white">Contacto</a>
+            <button type="button" data-open-drawer class="text-left hover:text-white">Mi presupuesto</button>
+          </nav>
+          <div class="md:col-span-3 text-[13px] text-white/50 md:text-right space-y-1">
+            <p>0414-5371880 · 0424-5147354</p>
+            <p>@inversionestecnodiesel</p>
+            <p>© <span id="year">2026</span> Inversiones Tecno Diesel.</p>
+          </div>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       CAPAS FLOTANTES: tarjeta de hotspot, conector, drawer, modal, toast
+       ===================================================================== -->
+  <svg id="hs-connector" aria-hidden="true">
+    <path id="hs-path" d="" fill="none" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="4 4" />
+    <circle id="hs-end" r="4" fill="#DC2626" cx="-10" cy="-10" />
+  </svg>
+  <div id="hs-card" role="dialog" aria-label="Ficha técnica de la pieza"></div>
+
+  <!-- Drawer de cotización -->
+  <div id="drawer-overlay" class="overlay z-[70]" data-close-drawer></div>
+  <aside id="drawer" class="fixed top-0 right-0 bottom-0 z-[80] w-full sm:max-w-[460px] bg-td-bg flex flex-col shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <header class="px-5 py-4 border-b border-td-line flex items-center justify-between bg-white">
+      <div>
+        <p class="font-display text-[10px] tracking-[.22em] text-td-red uppercase font-semibold">Orden de trabajo · <span id="order-code">TD-0000</span></p>
+        <h3 id="drawer-title" class="font-display text-xl font-bold">Tu presupuesto</h3>
+      </div>
+      <button type="button" data-close-drawer class="w-10 h-10 rounded-full border border-td-line grid place-items-center hover:bg-td-steel" aria-label="Cerrar presupuesto"><i data-lucide="x"></i></button>
+    </header>
+
+    <div class="flex-1 overflow-y-auto px-5 py-5 space-y-7">
+      <section>
+        <p class="font-display text-[11px] tracking-[.18em] uppercase text-td-graphite font-semibold mb-2.5">1 · Tipo de flota</p>
+        <div id="drawer-fleet" class="grid grid-cols-3 gap-2"></div>
+        <p class="font-display text-[11px] tracking-[.18em] uppercase text-td-graphite font-semibold mt-4 mb-2.5">Cilindros del motor (n.º de inyectores)</p>
+        <div id="drawer-cyl" class="grid grid-cols-3 gap-2"></div>
+      </section>
+
+      <section>
+        <div class="flex items-center justify-between mb-2.5">
+          <p class="font-display text-[11px] tracking-[.18em] uppercase text-td-graphite font-semibold">2 · Piezas y servicios</p>
+          <button type="button" id="clear-cart" class="text-[12px] font-semibold text-td-graphite hover:text-td-red inline-flex items-center gap-1"><i data-lucide="trash-2"></i>Vaciar</button>
+        </div>
+        <ul id="cart-list" class="space-y-2"></ul>
+        <div id="cart-empty" class="hidden rounded-2xl border border-dashed border-td-line bg-white p-6 text-center">
+          <div class="w-12 h-12 mx-auto rounded-full bg-td-steel grid place-items-center text-td-red"><i data-lucide="scan-search"></i></div>
+          <p class="font-display font-semibold mt-3">Aún no has agregado piezas</p>
+          <p class="text-[13px] text-td-graphite mt-1">Explora el visor 360° y toca los puntos rojos para agregar inyectores, bomba, turbo y más.</p>
+          <a href="#visor" data-close-drawer class="mt-4 inline-flex items-center gap-2 bg-td-ink text-white rounded-xl h-10 px-4 text-[13px] font-semibold"><i data-lucide="rotate-3d"></i>Ir al visor 360°</a>
+        </div>
+      </section>
+
+      <section>
+        <p class="font-display text-[11px] tracking-[.18em] uppercase text-td-graphite font-semibold mb-2.5">3 · ¿Cómo lo traes al taller?</p>
+        <div class="grid grid-cols-2 gap-2" id="delivery-opts">
+          <button type="button" class="radio-card text-left rounded-2xl border border-td-line bg-white p-3.5 transition-colors" data-delivery="pieza" aria-pressed="false">
+            <div class="flex items-center justify-between"><i data-lucide="package" class="text-td-red"></i><span class="rc-dot w-4 h-4 rounded-full border-2 border-td-line"></span></div>
+            <p class="font-semibold text-[14px] mt-2 leading-tight">Pieza desmontada</p>
+            <p class="text-[12px] text-td-graphite mt-0.5">Traigo el inyector, la bomba o el turbo.</p>
+          </button>
+          <button type="button" class="radio-card text-left rounded-2xl border border-td-line bg-white p-3.5 transition-colors" data-delivery="completo" aria-pressed="false">
+            <div class="flex items-center justify-between"><i data-lucide="tractor" class="text-td-red"></i><span class="rc-dot w-4 h-4 rounded-full border-2 border-td-line"></span></div>
+            <p class="font-semibold text-[14px] mt-2 leading-tight">Vehículo / tractor completo</p>
+            <p class="text-[12px] text-td-graphite mt-0.5">Necesito desmontaje y montaje.</p>
+          </button>
+        </div>
+      </section>
+
+      <section class="grid gap-2.5">
+        <p class="font-display text-[11px] tracking-[.18em] uppercase text-td-graphite font-semibold">4 · Tus datos (opcional)</p>
+        <input id="f-name" type="text" autocomplete="name" placeholder="Nombre o empresa" class="w-full h-12 rounded-xl border border-td-line bg-white px-4 text-[14px] focus:outline-none focus:border-td-red focus:ring-4 focus:ring-red-100" />
+        <input id="f-place" type="text" placeholder="Finca, ciudad o modelo del motor (ej. JD 6110, Cummins ISX)" class="w-full h-12 rounded-xl border border-td-line bg-white px-4 text-[14px] focus:outline-none focus:border-td-red focus:ring-4 focus:ring-red-100" />
+        <textarea id="f-notes" rows="2" placeholder="¿Qué síntoma tiene? (humo, pérdida de fuerza, arranque difícil…)" class="w-full rounded-xl border border-td-line bg-white px-4 py-3 text-[14px] resize-none focus:outline-none focus:border-td-red focus:ring-4 focus:ring-red-100"></textarea>
+      </section>
+
+      <section>
+        <p class="font-display text-[11px] tracking-[.18em] uppercase text-td-graphite font-semibold mb-2.5">5 · Enviar a la línea</p>
+        <div id="line-opts" class="grid grid-cols-2 gap-2"></div>
+      </section>
+    </div>
+
+    <footer class="border-t border-td-line bg-white px-5 py-4">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p class="font-display text-[10px] tracking-[.22em] uppercase text-td-graphite">Total estimado</p>
+          <p class="font-display text-3xl font-bold tabular" data-cart-total>$0</p>
+        </div>
+        <p class="text-[11px] text-td-graphite text-right max-w-[55%] leading-snug">Precios referenciales en USD. El monto final se confirma tras la prueba en banco.</p>
+      </div>
+      <button type="button" id="send-wa" class="w-full mt-3 bg-td-red hover:bg-td-redh text-white h-14 rounded-2xl font-semibold inline-flex items-center justify-center gap-2.5 transition-colors">
+        <svg class="w-5 h-5"><use href="#i-wa" /></svg> Enviar orden por WhatsApp
+      </button>
+    </footer>
+  </aside>
+
+  <!-- Modal técnico de servicios -->
+  <div id="modal" class="fixed inset-0 z-[85] flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="overlay" id="modal-overlay" data-close-modal></div>
+    <div id="modal-box" class="relative w-full sm:max-w-4xl max-h-[92vh] overflow-y-auto bg-white rounded-t-[28px] sm:rounded-[28px] shadow-2xl"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed left-1/2 bottom-24 z-[90] bg-td-ink text-white rounded-full pl-3 pr-5 py-2.5 text-[13px] font-medium flex items-center gap-2 shadow-2xl" role="status" aria-live="polite">
+    <span class="w-6 h-6 rounded-full bg-td-red grid place-items-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></span>
+    <span id="toast-text">Agregado</span>
+  </div>
+
+  <!-- WhatsApp flotante -->
+  <a href="#" data-wa="general" target="_blank" rel="noopener" class="wa-float fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-td-red text-white grid place-items-center shadow-[0_18px_40px_-12px_rgba(220,38,38,.8)] hover:bg-td-redh transition-colors" aria-label="Escribir por WhatsApp">
+    <svg class="w-7 h-7"><use href="#i-wa" /></svg>
+  </a>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
