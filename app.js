@@ -1046,7 +1046,8 @@
     const estTotal = unitPrice * qty;
     const phone = DATA.business.phones[state.phoneIdx] || DATA.business.phones[0];
     const directMsg = [
-      `Hola *${DATA.business.name}*, deseo cotizar el servicio:`,
+      DATA.business.waHeader,
+      `Hola, deseo cotizar el servicio:`,
       `• *${srv.title}* (${srv.tag})`,
       `• Flota: ${fleet.name} (${state.cylinders} cilindros)`,
       `• Tarifa ref.: desde ${fmtUSD(unitPrice)} / ${srv.unit}`
@@ -1407,8 +1408,8 @@
         : 'Llevaré la pieza desmontada al laboratorio';
 
     const lines = [
-      `Hola *${DATA.business.name}* 👋`,
-      `Quiero gestionar la orden *${state.orderCode}* desde el Laboratorio Web:`,
+      DATA.business.waHeader,
+      `Hola 👋 Quiero gestionar la orden *${state.orderCode}* desde el Laboratorio Web:`,
       '',
       `*Flota:* ${fleet.name} (${state.cylinders} cilindros)`,
       `*Modalidad:* ${deliveryText}`
@@ -1447,8 +1448,8 @@
     const phone = DATA.business.phones[state.phoneIdx] || DATA.business.phones[0];
     const fleet = getFleet();
 
-    const diagMsg = `Hola *${DATA.business.name}*, deseo agendar un diagnóstico en laboratorio para mi *${fleet.name}* (${state.cylinders} cilindros) en Acarigua-Araure.`;
-    const genMsg = `Hola *${DATA.business.name}*, vengo de su web interactiva y deseo cotizar un servicio de inyección diésel (${fleet.name}).`;
+    const diagMsg = `${DATA.business.waHeader}\nHola, deseo agendar un diagnóstico en laboratorio para mi *${fleet.name}* (${state.cylinders} cilindros) en Acarigua-Araure.`;
+    const genMsg = `${DATA.business.waHeader}\nHola, vengo de su web interactiva y deseo cotizar un servicio de inyección diésel (${fleet.name}).`;
 
     $$('[data-wa="diagnostico"]').forEach((a) => {
       a.href = `https://wa.me/${phone.wa}?text=${encodeURIComponent(diagMsg)}`;
@@ -1475,7 +1476,7 @@
               .map(
                 (p) => `
                 <a
-                  href="https://wa.me/${esc(p.wa)}?text=${encodeURIComponent(`Hola ${DATA.business.name}, deseo consultar un servicio diésel.`)}"
+                  href="https://wa.me/${esc(p.wa)}?text=${encodeURIComponent(`${DATA.business.waHeader}\nHola, deseo consultar un servicio diésel.`)}"
                   target="_blank"
                   rel="noopener"
                   class="inline-flex items-center gap-1.5 rounded-lg bg-white/10 hover:bg-td-red px-2.5 py-1 font-display font-semibold text-[13.5px] transition-colors tabular"

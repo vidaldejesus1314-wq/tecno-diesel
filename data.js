@@ -13,7 +13,10 @@
 
 window.TD_DATA = {
   business: {
-    name: 'Inversiones Tecno Diesel',
+    name: 'INVERSIONES TECNO DIESEL DE ALEXANDER RODRÍGUEZ',
+    shortName: 'Inversiones Tecno Diesel',
+    rif: 'V-18672814-5',
+    waHeader: '*INVERSIONES TECNO DIESEL DE ALEXANDER RODRÍGUEZ (RIF V-18672814-5)*',
     slogan: 'Precisión en cada gota',
     location: 'Acarigua-Araure, Portuguesa, Venezuela',
     phones: [
